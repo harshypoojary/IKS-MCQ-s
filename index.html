@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f38">
+<title>IKS Practice · Units 1–3</title>
+<meta name="description" content="Practice 290 Indian Knowledge Systems MCQs across three units with instant feedback and personal scores.">
+<link rel="stylesheet" href="style.css">
+<script defer src="questions.js"></script>
+<script defer src="quiz.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="book" aria-hidden="true"><i></i><i></i></span> IKS Practice</div><div class="mast-tools"><span class="semester">Semester 3</span><button id="sound-toggle" type="button" class="sound-toggle" aria-label="Quiz sound" aria-pressed="true">Sound on</button></div></div></header>
+<main class="wrap">
+<div class="intro"><div class="unit"><span class="rule"></span>Practice quiz</div><h1>Indian Knowledge Systems</h1><p>290 questions across 3 units</p></div>
+<nav class="units" aria-label="Choose a unit">
+<a href="#unit-1"><strong>Unit 1</strong><span>100 questions</span></a>
+<a href="#unit-2"><strong>Unit 2</strong><span>100 questions</span></a>
+<a href="#unit-3"><strong>Unit 3</strong><span>90 questions</span></a>
+</nav>
+<div class="layout">
+<section class="card quiz" aria-labelledby="question">
+<div id="exercise">
+<div class="question-top"><span id="position"></span><span class="type">Single choice</span></div>
+<h2 id="question" tabindex="-1"></h2>
+<div class="options" id="options" role="group" aria-labelledby="question"></div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button id="back" class="secondary">Previous</button><button id="next" class="primary">Next question</button></div>
+</div>
+<section id="results" hidden aria-labelledby="result-title"><div class="unit">Results</div><h2 id="result-title" tabindex="-1">Quiz complete</h2><p id="score"></p><div class="actions"><button id="review" class="secondary">Review answers</button><button id="restart" class="primary">Retake this unit</button></div></section>
+</section>
+<aside>
+<section class="progress-card" aria-labelledby="progress-title">
+<div class="rings" aria-hidden="true"></div>
+<h2 id="progress-title">Unit score</h2><div class="count"><strong id="correct">0</strong><span id="possible"></span></div>
+<p class="score-rule">1 point per correct answer · No deductions</p>
+<div class="completion" id="completion"></div>
+<progress id="meter" aria-label="Questions answered" max="100" value="0"></progress>
+<div class="stats"><span><b class="disk good" aria-hidden="true">✓</b><b id="correct-count">0</b> correct</span><span><b class="disk bad" aria-hidden="true">×</b><b id="wrong">0</b> wrong</span></div>
+<div class="overall"><span>Overall score</span><strong id="overall-score"></strong></div>
+<button class="summary-button" id="show-results" hidden>View unit results</button>
+</section>
+<nav class="card navcard" aria-label="Question navigator"><h2>Questions</h2>
+<div class="range"><label for="range">Show questions</label><select id="range"></select></div>
+<div id="grid"></div>
+</nav>
+</aside>
+</div>
+</main>
+<footer class="credit"><div class="wrap">Developed by <strong>Harsh Y Poojary</strong></div></footer>
+<audio id="streak-sound" preload="auto" src="audio/five-correct.m4a"></audio>
+<audio id="wrong-sound" preload="auto" src="audio/wrong-answer.m4a"></audio>
+</body>
+</html>
