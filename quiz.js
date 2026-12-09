@@ -35,6 +35,18 @@ function updateSoundToggle() {
   toggle.setAttribute('aria-pressed', String(soundEnabled));
   if (!soundEnabled && playingClip) playingClip.pause();
 }
+ids('restart-quiz').onclick = () => {
+  for (let i = 0; i < attempts.length; i++) {
+    attempts[i] = newAttempt(questionBanks[i]);
+    try { localStorage.setItem(storageKeys[i], JSON.stringify(attempts[i])); } catch { /* Restart still works in memory. */ }
+  }
+  streak = 0;
+  writeSetting(streakKey, streak);
+  if (playingClip) playingClip.pause();
+  attempt = attempts[unit];
+  openUnit();
+  ids('question').focus({ preventScroll: true });
+};
 ids('sound-toggle').onclick = () => {
   soundEnabled = !soundEnabled;
   writeSetting(soundPreference, soundEnabled);
